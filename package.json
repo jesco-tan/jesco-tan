@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "bun scene/render.js workshop.gif",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "gifenc": "1.0.3"
+  }
+}

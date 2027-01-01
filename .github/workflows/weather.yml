@@ -1,0 +1,39 @@
+name: Refresh window weather
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scene/**', 'package.json', 'bun.lock', '.github/workflows/weather.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weather
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.5.0
+      - run: bun install --frozen-lockfile
+      - run: bun test
+      - run: bun run render
+      # The GIF lives alone on the output branch as one replaced commit, so history never grows.
+      - name: Publish GIF
+        run: |
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git checkout --orphan output
+          git rm -rq --cached .
+          git add -f workshop.gif
+          git commit -qm "Update workshop weather"
+          git push --force origin output

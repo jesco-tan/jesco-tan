@@ -1,4 +1,6 @@
-[![Pixel-art workshop on a rainy evening in Singapore. A monitor cycles through three featured projects while a ginger cat sleeps under the desk lamp.](assets/workshop.gif)](https://www.jescotan.com)
+[![Pixel-art workshop with a window showing the current Singapore weather. A monitor cycles through three featured projects while a ginger cat sleeps under the desk lamp.](https://raw.githubusercontent.com/jesco-tan/jesco-tan/output/workshop.gif)](https://www.jescotan.com)
+
+<sub>The window shows Singapore's weather, refreshed about hourly. Data: [NEA via data.gov.sg](https://data.gov.sg/open-data-licence).</sub>
 
 # Hi, I'm Jesco
 
